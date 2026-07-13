@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us – PrimeRealty NG</title>
+  <meta name="description" content="Get in touch with PrimeRealty NG. Book a property inspection, request a consultation, or simply ask a question." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body class="light-mode">
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <i class="fas fa-building"></i>
+        Prime<span>Realty</span> <em>NG</em>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="listings.html">Properties</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+        <li><a href="admin.html" class="nav-admin"><i class="fas fa-lock"></i> Admin</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+        <a href="listings.html" class="btn btn-primary btn-sm">Browse Properties</a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <h1>Get In <span class="gold-text">Touch</span></h1>
+      <p>We're always ready to help you find your perfect property</p>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> <i class="fas fa-chevron-right"></i> <span>Contact</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT INFO CARDS -->
+  <section class="section">
+    <div class="container">
+      <div class="contact-info-grid">
+        <div class="contact-info-card">
+          <div class="ci-icon"><i class="fas fa-phone"></i></div>
+          <h4>Call Us</h4>
+          <p>+234 801 234 5678</p>
+          <p>+234 802 987 6543</p>
+          <a href="tel:+2348012345678" class="btn btn-outline-dark btn-sm">Call Now</a>
+        </div>
+        <div class="contact-info-card">
+          <div class="ci-icon"><i class="fab fa-whatsapp"></i></div>
+          <h4>WhatsApp</h4>
+          <p>Chat with us instantly on WhatsApp. Quick responses guaranteed.</p>
+          <a href="https://wa.me/2348012345678?text=Hello%20PrimeRealty%2C%20I%20am%20interested%20in%20a%20property." target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
+            <i class="fab fa-whatsapp"></i> Start Chat
+          </a>
+        </div>
+        <div class="contact-info-card">
+          <div class="ci-icon"><i class="fas fa-envelope"></i></div>
+          <h4>Email Us</h4>
+          <p>info@primerealty.ng</p>
+          <p>We reply within 2 hours on business days.</p>
+          <a href="mailto:info@primerealty.ng" class="btn btn-outline-dark btn-sm">Send Email</a>
+        </div>
+        <div class="contact-info-card">
+          <div class="ci-icon"><i class="fas fa-location-dot"></i></div>
+          <h4>Visit Our Office</h4>
+          <p>14B Admiralty Way<br>Lekki Phase 1<br>Lagos, Nigeria</p>
+          <a href="https://maps.google.com/?q=Lekki+Phase+1+Lagos" target="_blank" rel="noopener" class="btn btn-outline-dark btn-sm">View on Map</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT FORMS + MAP -->
+  <section class="section contact-main-section">
+    <div class="container">
+      <div class="contact-layout">
+
+        <!-- FORMS PANEL -->
+        <div class="contact-forms-panel">
+
+          <!-- TAB SWITCHER -->
+          <div class="contact-tabs">
+            <button class="contact-tab-btn active" id="tab-general-btn" onclick="switchContactTab('general')">
+              <i class="fas fa-envelope"></i> General Inquiry
+            </button>
+            <button class="contact-tab-btn" id="tab-inspection-btn" onclick="switchContactTab('inspection')">
+              <i class="fas fa-calendar-check"></i> Book Inspection
+            </button>
+            <button class="contact-tab-btn" id="tab-consult-btn" onclick="switchContactTab('consult')">
+              <i class="fas fa-headset"></i> Free Consultation
+            </button>
+          </div>
+
+          <!-- GENERAL INQUIRY FORM -->
+          <div class="contact-form-wrap" id="form-general">
+            <h3>Send Us a Message</h3>
+            <p class="form-intro">Fill in the form and one of our agents will get back to you within 2 hours.</p>
+            <form id="generalForm" onsubmit="handleContactForm(event, 'general')">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Full Name *</label>
+                  <input type="text" id="gName" placeholder="John Doe" required />
+                </div>
+                <div class="form-group">
+                  <label>Email Address *</label>
+                  <input type="email" id="gEmail" placeholder="john@example.com" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Phone Number *</label>
+                  <input type="tel" id="gPhone" placeholder="+234 800 000 0000" required />
+                </div>
+                <div class="form-group">
+                  <label>Subject</label>
+                  <select id="gSubject">
+                    <option>Property Inquiry</option>
+                    <option>Property Valuation</option>
+                    <option>Investment Advice</option>
+                    <option>Partnership</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Message *</label>
+                <textarea id="gMessage" placeholder="Tell us how we can help you..." rows="5" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-gold full-width">
+                <i class="fas fa-paper-plane"></i> Send Message
+              </button>
+            </form>
+          </div>
+
+          <!-- BOOK INSPECTION FORM -->
+          <div class="contact-form-wrap" id="form-inspection" style="display:none;">
+            <h3>Book a Property Inspection</h3>
+            <p class="form-intro">Schedule a physical visit at a time that suits you. Totally free, no commitment.</p>
+            <form id="inspectionForm" onsubmit="handleContactForm(event, 'inspection')">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Full Name *</label>
+                  <input type="text" id="iName" placeholder="Full Name" required />
+                </div>
+                <div class="form-group">
+                  <label>Phone Number *</label>
+                  <input type="tel" id="iPhone" placeholder="+234 800 000 0000" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Property of Interest</label>
+                <input type="text" id="iProp" placeholder="Property name or address (if known)" />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Preferred Date *</label>
+                  <input type="date" id="iDate" required />
+                </div>
+                <div class="form-group">
+                  <label>Preferred Time *</label>
+                  <select id="iTime" required>
+                    <option value="">Select Time</option>
+                    <option>9:00 AM</option>
+                    <option>10:00 AM</option>
+                    <option>11:00 AM</option>
+                    <option>12:00 PM</option>
+                    <option>2:00 PM</option>
+                    <option>3:00 PM</option>
+                    <option>4:00 PM</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Additional Notes</label>
+                <textarea id="iNotes" placeholder="Any specific questions or requirements..." rows="3"></textarea>
+              </div>
+              <button type="submit" class="btn btn-gold full-width">
+                <i class="fas fa-calendar-check"></i> Book Inspection
+              </button>
+            </form>
+          </div>
+
+          <!-- FREE CONSULTATION FORM -->
+          <div class="contact-form-wrap" id="form-consult" style="display:none;">
+            <h3>Request Free Consultation</h3>
+            <p class="form-intro">Our certified agents will advise you on investment opportunities, property values, and more.</p>
+            <form id="consultForm" onsubmit="handleContactForm(event, 'consult')">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Full Name *</label>
+                  <input type="text" id="cName" placeholder="Full Name" required />
+                </div>
+                <div class="form-group">
+                  <label>Email *</label>
+                  <input type="email" id="cEmail" placeholder="Email Address" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Phone Number *</label>
+                  <input type="tel" id="cPhone" placeholder="+234 800 000 0000" required />
+                </div>
+                <div class="form-group">
+                  <label>Budget Range</label>
+                  <select id="cBudget">
+                    <option>Under ₦5M</option>
+                    <option>₦5M – ₦20M</option>
+                    <option>₦20M – ₦50M</option>
+                    <option>₦50M – ₦100M</option>
+                    <option>Above ₦100M</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>What are you looking for? *</label>
+                <textarea id="cGoals" placeholder="Describe your property goals, investment interests, or questions..." rows="4" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-gold full-width">
+                <i class="fas fa-headset"></i> Request Consultation
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- MAP SIDEBAR -->
+        <div class="contact-map-panel">
+          <div class="map-embed-contact">
+            <div class="map-inner">
+              <i class="fas fa-map-location-dot"></i>
+              <h3>Our Office</h3>
+              <p>14B Admiralty Way<br>Lekki Phase 1, Lagos</p>
+              <div class="office-hours">
+                <div class="hours-row"><span>Monday – Friday</span><strong>8am – 6pm</strong></div>
+                <div class="hours-row"><span>Saturday</span><strong>9am – 4pm</strong></div>
+                <div class="hours-row"><span>Sunday</span><strong>Closed</strong></div>
+              </div>
+              <a href="https://maps.google.com/?q=Lekki+Phase+1+Lagos" target="_blank" rel="noopener" class="btn btn-primary full-width">
+                <i class="fas fa-directions"></i> Get Directions
+              </a>
+            </div>
+          </div>
+          <div class="contact-social-links">
+            <h4>Follow Us</h4>
+            <div class="social-links">
+              <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="https://wa.me/2348012345678" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand">
+          <a href="index.html" class="nav-logo footer-logo">
+            <i class="fas fa-building"></i>
+            Prime<span>Realty</span> <em>NG</em>
+          </a>
+          <p>Nigeria's most trusted real estate platform.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/2348012345678" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="listings.html">All Properties</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="contact-list">
+            <li><i class="fas fa-phone"></i> <a href="tel:+2348012345678">+234 801 234 5678</a></li>
+            <li><i class="fas fa-envelope"></i> <a href="mailto:info@primerealty.ng">info@primerealty.ng</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 PrimeRealty NG. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    function switchContactTab(tab) {
+      document.querySelectorAll('.contact-form-wrap').forEach(f => f.style.display = 'none');
+      document.querySelectorAll('.contact-tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('form-' + tab).style.display = '';
+      document.getElementById('tab-' + tab + '-btn').classList.add('active');
+    }
+    // Pre-fill date minimum
+    const dateField = document.getElementById('iDate');
+    if (dateField) {
+      const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+      dateField.min = tomorrow.toISOString().split('T')[0];
+    }
+  </script>
+</body>
+</html>

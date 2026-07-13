@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrimeRealty NG – Find Your Perfect Property in Nigeria</title>
+  <meta name="description"
+    content="Browse premium land, apartments, duplexes, shops, and office spaces across Nigeria. PrimeRealty NG helps you find your perfect property fast." />
+  <meta name="keywords"
+    content="real estate Nigeria, property for sale Nigeria, land for sale, apartments Lagos, duplexes Abuja" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+
+<body class="light-mode">
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <i class="fas fa-building"></i>
+        Prime<span>Realty</span> <em>NG</em>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="listings.html">Properties</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="admin.html" class="nav-admin"><i class="fas fa-lock"></i> Admin</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+        <a href="listings.html" class="btn btn-primary btn-sm">Browse Properties</a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="hero-content animate-in">
+      <span class="hero-badge"><i class="fas fa-star"></i> Nigeria's #1 Property Platform</span>
+      <h1 class="hero-title">Find Your Perfect <span class="gold-text">Property</span> in Nigeria</h1>
+      <p class="hero-sub">Discover premium land, luxury apartments, duplexes, shops, and office spaces. Your dream
+        property is just a search away.</p>
+
+      <!-- SEARCH BAR -->
+      <div class="search-box" id="searchBox">
+        <div class="search-field">
+          <label><i class="fas fa-map-marker-alt"></i> Location</label>
+          <select id="searchLocation" name="location">
+            <option value="">Any Location</option>
+            <option value="lagos">Lagos</option>
+            <option value="abuja">Abuja</option>
+            <option value="port-harcourt">Port Harcourt</option>
+            <option value="ibadan">Ibadan</option>
+            <option value="enugu">Enugu</option>
+            <option value="kano">Kano</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label><i class="fas fa-home"></i> Property Type</label>
+          <select id="searchType" name="type">
+            <option value="">Any Type</option>
+            <option value="land">Land</option>
+            <option value="apartment">Apartment</option>
+            <option value="duplex">Duplex</option>
+            <option value="shop">Shop</option>
+            <option value="office">Office</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label><i class="fas fa-naira-sign"></i> Price Range</label>
+          <select id="searchPrice" name="price">
+            <option value="">Any Price</option>
+            <option value="0-5000000">Under ₦5M</option>
+            <option value="5000000-20000000">₦5M – ₦20M</option>
+            <option value="20000000-50000000">₦20M – ₦50M</option>
+            <option value="50000000-100000000">₦50M – ₦100M</option>
+            <option value="100000000+">Above ₦100M</option>
+          </select>
+        </div>
+        <button class="btn btn-gold search-btn" onclick="doSearch()">
+          <i class="fas fa-search"></i> Search
+        </button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">500+</span><span>Properties</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">1,200+</span><span>Happy Clients</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">12+</span><span>Cities</span></div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <i class="fas fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section categories-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">What We Offer</span>
+        <h2 class="section-title">Browse by <span class="gold-text">Category</span></h2>
+        <p class="section-sub">From affordable land plots to luxury penthouses — we have it all.</p>
+      </div>
+      <div class="categories-grid">
+        <a href="listings.html?type=land" class="category-card" data-type="land">
+          <div class="cat-icon"><i class="fas fa-mountain-sun"></i></div>
+          <h3>Land</h3>
+          <p>84 listings</p>
+        </a>
+        <a href="listings.html?type=apartment" class="category-card" data-type="apartment">
+          <div class="cat-icon"><i class="fas fa-building"></i></div>
+          <h3>Apartments</h3>
+          <p>132 listings</p>
+        </a>
+        <a href="listings.html?type=duplex" class="category-card" data-type="duplex">
+          <div class="cat-icon"><i class="fas fa-house-chimney"></i></div>
+          <h3>Duplexes</h3>
+          <p>67 listings</p>
+        </a>
+        <a href="listings.html?type=shop" class="category-card" data-type="shop">
+          <div class="cat-icon"><i class="fas fa-store"></i></div>
+          <h3>Shops</h3>
+          <p>45 listings</p>
+        </a>
+        <a href="listings.html?type=office" class="category-card" data-type="office">
+          <div class="cat-icon"><i class="fas fa-briefcase"></i></div>
+          <h3>Offices</h3>
+          <p>38 listings</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED LISTINGS -->
+  <section class="section featured-section" id="featured">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Top Picks</span>
+        <h2 class="section-title">Featured <span class="gold-text">Properties</span></h2>
+        <p class="section-sub">Hand-picked premium listings updated daily.</p>
+      </div>
+      <div class="properties-grid" id="featuredGrid">
+        <!-- Injected by JS -->
+      </div>
+      <div class="text-center mt-40">
+        <a href="listings.html" class="btn btn-outline-gold">View All Properties <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- POPULAR LOCATIONS -->
+  <section class="section locations-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Hot Markets</span>
+        <h2 class="section-title">Popular <span class="gold-text">Locations</span></h2>
+        <p class="section-sub">Explore thriving property markets across Nigeria.</p>
+      </div>
+      <div class="locations-grid">
+        <a href="listings.html?location=lagos" class="location-card loc-lagos">
+          <div class="loc-overlay">
+            <h3>Lagos</h3>
+            <p>218 Properties</p>
+          </div>
+        </a>
+        <a href="listings.html?location=abuja" class="location-card loc-abuja">
+          <div class="loc-overlay">
+            <h3>Abuja</h3>
+            <p>145 Properties</p>
+          </div>
+        </a>
+        <a href="listings.html?location=port-harcourt" class="location-card loc-ph">
+          <div class="loc-overlay">
+            <h3>Port Harcourt</h3>
+            <p>89 Properties</p>
+          </div>
+        </a>
+        <a href="listings.html?location=ibadan" class="location-card loc-ibadan">
+          <div class="loc-overlay">
+            <h3>Ibadan</h3>
+            <p>54 Properties</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECENTLY ADDED -->
+  <section class="section recent-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Just Listed</span>
+        <h2 class="section-title">Recently <span class="gold-text">Added</span></h2>
+        <p class="section-sub">Fresh listings added in the last 7 days.</p>
+      </div>
+      <div class="properties-grid" id="recentGrid">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="section why-section">
+    <div class="container">
+      <div class="why-layout">
+        <div class="why-visual">
+          <div class="why-badge-card"><i class="fas fa-award"></i><span>Trusted Since 2015</span></div>
+          <div class="why-img-main"></div>
+          <div class="why-stat-card">
+            <span class="big-num">98%</span>
+            <span>Client Satisfaction</span>
+          </div>
+        </div>
+        <div class="why-content">
+          <span class="section-badge">Why Us</span>
+          <h2 class="section-title">Why Choose <span class="gold-text">PrimeRealty NG?</span></h2>
+          <p class="section-sub">We combine deep local expertise with cutting-edge technology to deliver a real estate
+            experience that's fast, transparent, and trustworthy.</p>
+          <div class="why-features">
+            <div class="why-feature">
+              <div class="why-icon"><i class="fas fa-shield-halved"></i></div>
+              <div>
+                <h4>Verified Listings</h4>
+                <p>Every property is physically inspected and legally verified before listing.</p>
+              </div>
+            </div>
+            <div class="why-feature">
+              <div class="why-icon"><i class="fas fa-handshake"></i></div>
+              <div>
+                <h4>Expert Agents</h4>
+                <p>Our NIESV-certified agents guide you through every step of the process.</p>
+              </div>
+            </div>
+            <div class="why-feature">
+              <div class="why-icon"><i class="fas fa-bolt"></i></div>
+              <div>
+                <h4>Fast Transactions</h4>
+                <p>From search to keys-in-hand in record time with our streamlined process.</p>
+              </div>
+            </div>
+            <div class="why-feature">
+              <div class="why-icon"><i class="fas fa-headset"></i></div>
+              <div>
+                <h4>24/7 Support</h4>
+                <p>Our dedicated team is always available to answer your questions.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOP AGENTS -->
+  <section class="section agents-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Our Team</span>
+        <h2 class="section-title">Top <span class="gold-text">Agents</span></h2>
+        <p class="section-sub">Meet the professionals who make your property dreams a reality.</p>
+      </div>
+      <div class="agents-grid">
+        <div class="agent-card">
+          <div class="agent-avatar agent-1"></div>
+          <h4>Chukwuemeka Obi</h4>
+          <p>Lagos Specialist</p>
+          <div class="agent-stats">
+            <span><i class="fas fa-home"></i> 84 Sales</span>
+            <span><i class="fas fa-star"></i> 4.9</span>
+          </div>
+          <a href="contact.html" class="btn btn-outline-dark btn-sm">Contact</a>
+        </div>
+        <div class="agent-card">
+          <div class="agent-avatar agent-2"></div>
+          <h4>Amina Bello</h4>
+          <p>Abuja Specialist</p>
+          <div class="agent-stats">
+            <span><i class="fas fa-home"></i> 61 Sales</span>
+            <span><i class="fas fa-star"></i> 4.8</span>
+          </div>
+          <a href="contact.html" class="btn btn-outline-dark btn-sm">Contact</a>
+        </div>
+        <div class="agent-card">
+          <div class="agent-avatar agent-3"></div>
+          <h4>Tunde Adeyemi</h4>
+          <p>PH Specialist</p>
+          <div class="agent-stats">
+            <span><i class="fas fa-home"></i> 45 Sales</span>
+            <span><i class="fas fa-star"></i> 4.7</span>
+          </div>
+          <a href="contact.html" class="btn btn-outline-dark btn-sm">Contact</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section testimonials-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Reviews</span>
+        <h2 class="section-title">What Our <span class="gold-text">Clients Say</span></h2>
+      </div>
+      <div class="testimonials-slider" id="testimonialsSlider">
+        <div class="testimonial-card active">
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+              class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p>"PrimeRealty helped me find a 3-bedroom duplex in Lekki within two weeks. The process was smooth and their
+            agents were very professional. Highly recommended!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar av1"></div>
+            <div><strong>Mrs. Ngozi Eze</strong><span>Lagos, 2024</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+              class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p>"I bought a plot of land in Kubwa, Abuja at a great price. The documentation process was transparent and
+            stress-free. PrimeRealty is the real deal!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar av2"></div>
+            <div><strong>Mr. Oluwaseun Adesola</strong><span>Abuja, 2024</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+              class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+          <p>"Found the perfect office space for my startup in Port Harcourt. The team was responsive and made sure
+            every detail was right. 10/10 experience!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar av3"></div>
+            <div><strong>Miss Favour Okafor</strong><span>Port Harcourt, 2025</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-dots" id="testimonialDots">
+        <span class="dot active" onclick="goToTestimonial(0)"></span>
+        <span class="dot" onclick="goToTestimonial(1)"></span>
+        <span class="dot" onclick="goToTestimonial(2)"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-section">
+    <div class="cta-overlay"></div>
+    <div class="cta-content">
+      <h2>Ready to Find Your Dream Property?</h2>
+      <p>Talk to our expert agents today. Free consultation. No obligation.</p>
+      <div class="cta-buttons">
+        <a href="listings.html" class="btn btn-gold">Browse Properties</a>
+        <a href="contact.html" class="btn btn-white">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="section newsletter-section">
+    <div class="container">
+      <div class="newsletter-box">
+        <div class="newsletter-text">
+          <h3>Stay Ahead of the Market</h3>
+          <p>Get new listings and market updates delivered to your inbox weekly.</p>
+        </div>
+        <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+          <input type="email" id="newsletterEmail" placeholder="Enter your email address" required />
+          <button type="submit" class="btn btn-gold">Subscribe <i class="fas fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand">
+          <a href="index.html" class="nav-logo footer-logo">
+            <i class="fas fa-building"></i>
+            Prime<span>Realty</span> <em>NG</em>
+          </a>
+          <p>Nigeria's most trusted real estate platform. Finding the right property has never been easier.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://wa.me/2348012345678" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="listings.html">All Properties</a></li>
+            <li><a href="listings.html?type=land">Land</a></li>
+            <li><a href="listings.html?type=apartment">Apartments</a></li>
+            <li><a href="listings.html?type=duplex">Duplexes</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Property Types</h4>
+          <ul>
+            <li><a href="listings.html?status=sale">For Sale</a></li>
+            <li><a href="listings.html?status=rent">For Rent</a></li>
+            <li><a href="listings.html?type=shop">Shops &amp; Commercial</a></li>
+            <li><a href="listings.html?type=office">Office Spaces</a></li>
+            <li><a href="listings.html?featured=true">Featured Listings</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Info</h4>
+          <ul class="contact-list">
+            <li><i class="fas fa-location-dot"></i> 14B Admiralty Way, Lekki Phase 1, Lagos, Nigeria</li>
+            <li><i class="fas fa-phone"></i> <a href="tel:+2348012345678">+234 801 234 5678</a></li>
+            <li><i class="fas fa-envelope"></i> <a href="mailto:info@primerealty.ng">info@primerealty.ng</a></li>
+            <li><i class="fas fa-clock"></i> Mon–Sat: 8am – 6pm</li>
+          </ul>
+          <a href="https://wa.me/2348012345678" class="btn btn-whatsapp mt-20">
+            <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 PrimeRealty NG. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Render featured properties
+    renderProperties('featuredGrid', getFeaturedProperties(), 6);
+    // Render recently added
+    renderProperties('recentGrid', getRecentProperties(), 3);
+  </script>
+</body>
+
+</html>

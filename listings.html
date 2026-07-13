@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Property Listings – PrimeRealty NG</title>
+  <meta name="description" content="Browse all available properties for sale and rent across Nigeria. Filter by price, type, location, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body class="light-mode">
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <i class="fas fa-building"></i>
+        Prime<span>Realty</span> <em>NG</em>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="listings.html" class="active">Properties</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="admin.html" class="nav-admin"><i class="fas fa-lock"></i> Admin</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+        <a href="contact.html" class="btn btn-primary btn-sm">Book Inspection</a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <h1>All <span class="gold-text">Properties</span></h1>
+      <p>Explore our complete portfolio of verified properties across Nigeria</p>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> <i class="fas fa-chevron-right"></i> <span>Properties</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LISTINGS SECTION -->
+  <section class="section listings-section">
+    <div class="container-wide">
+      <div class="listings-layout">
+
+        <!-- SIDEBAR FILTERS -->
+        <aside class="filters-sidebar" id="filtersSidebar">
+          <div class="filters-header">
+            <h3><i class="fas fa-sliders"></i> Filters</h3>
+            <button class="btn-reset" onclick="resetFilters()">Reset All</button>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label">Status</label>
+            <div class="radio-group">
+              <label class="radio-opt"><input type="radio" name="status" value="" checked onchange="applyFilters()"> All</label>
+              <label class="radio-opt"><input type="radio" name="status" value="sale" onchange="applyFilters()"> For Sale</label>
+              <label class="radio-opt"><input type="radio" name="status" value="rent" onchange="applyFilters()"> For Rent</label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label">Property Type</label>
+            <div class="checkbox-group">
+              <label class="check-opt"><input type="checkbox" name="ptype" value="land" onchange="applyFilters()"> Land</label>
+              <label class="check-opt"><input type="checkbox" name="ptype" value="apartment" onchange="applyFilters()"> Apartment</label>
+              <label class="check-opt"><input type="checkbox" name="ptype" value="duplex" onchange="applyFilters()"> Duplex</label>
+              <label class="check-opt"><input type="checkbox" name="ptype" value="shop" onchange="applyFilters()"> Shop</label>
+              <label class="check-opt"><input type="checkbox" name="ptype" value="office" onchange="applyFilters()"> Office</label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label">Location</label>
+            <select id="filterLocation" onchange="applyFilters()" class="filter-select">
+              <option value="">Any Location</option>
+              <option value="lagos">Lagos</option>
+              <option value="abuja">Abuja</option>
+              <option value="port-harcourt">Port Harcourt</option>
+              <option value="ibadan">Ibadan</option>
+              <option value="enugu">Enugu</option>
+              <option value="kano">Kano</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label">Bedrooms</label>
+            <div class="radio-group">
+              <label class="radio-opt"><input type="radio" name="beds" value="" checked onchange="applyFilters()"> Any</label>
+              <label class="radio-opt"><input type="radio" name="beds" value="1" onchange="applyFilters()"> 1+</label>
+              <label class="radio-opt"><input type="radio" name="beds" value="2" onchange="applyFilters()"> 2+</label>
+              <label class="radio-opt"><input type="radio" name="beds" value="3" onchange="applyFilters()"> 3+</label>
+              <label class="radio-opt"><input type="radio" name="beds" value="4" onchange="applyFilters()"> 4+</label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label">Price Range</label>
+            <div class="price-range">
+              <input type="range" id="priceRange" min="0" max="200000000" step="1000000" value="200000000" oninput="updatePriceLabel(this.value); applyFilters()" />
+              <div class="price-label">Up to: <strong id="priceLabel">₦200M+</strong></div>
+            </div>
+          </div>
+
+          <button class="btn btn-gold full-width" onclick="applyFilters()">
+            <i class="fas fa-search"></i> Apply Filters
+          </button>
+
+          <button class="filter-close-mob" id="filterCloseMob" onclick="toggleFiltersMobile()">
+            <i class="fas fa-times"></i> Close Filters
+          </button>
+        </aside>
+
+        <!-- MAIN LISTINGS -->
+        <div class="listings-main">
+          <div class="listings-toolbar">
+            <div class="results-count">
+              Showing <strong id="resultsCount">0</strong> properties
+            </div>
+            <div class="toolbar-right">
+              <button class="filter-mob-btn" onclick="toggleFiltersMobile()">
+                <i class="fas fa-sliders"></i> Filters
+              </button>
+              <select id="sortSelect" onchange="applyFilters()" class="filter-select">
+                <option value="default">Sort: Default</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="newest">Newest First</option>
+              </select>
+              <div class="view-toggle">
+                <button id="gridViewBtn" class="view-btn active" onclick="setView('grid')"><i class="fas fa-grid-2"></i></button>
+                <button id="listViewBtn" class="view-btn" onclick="setView('list')"><i class="fas fa-list"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Loading Skeletons -->
+          <div id="skeletonGrid" class="properties-grid skeleton-grid">
+            <div class="skeleton-card"><div class="sk-img"></div><div class="sk-line sk-title"></div><div class="sk-line sk-sub"></div><div class="sk-line sk-price"></div></div>
+            <div class="skeleton-card"><div class="sk-img"></div><div class="sk-line sk-title"></div><div class="sk-line sk-sub"></div><div class="sk-line sk-price"></div></div>
+            <div class="skeleton-card"><div class="sk-img"></div><div class="sk-line sk-title"></div><div class="sk-line sk-sub"></div><div class="sk-line sk-price"></div></div>
+            <div class="skeleton-card"><div class="sk-img"></div><div class="sk-line sk-title"></div><div class="sk-line sk-sub"></div><div class="sk-line sk-price"></div></div>
+            <div class="skeleton-card"><div class="sk-img"></div><div class="sk-line sk-title"></div><div class="sk-line sk-sub"></div><div class="sk-line sk-price"></div></div>
+            <div class="skeleton-card"><div class="sk-img"></div><div class="sk-line sk-title"></div><div class="sk-line sk-sub"></div><div class="sk-line sk-price"></div></div>
+          </div>
+
+          <div id="listingsGrid" class="properties-grid" style="display:none;"></div>
+          <div id="noResults" class="no-results" style="display:none;">
+            <i class="fas fa-search"></i>
+            <h3>No Properties Found</h3>
+            <p>Try adjusting your filters or <button class="btn-link" onclick="resetFilters()">reset all filters</button>.</p>
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination" id="pagination"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARE BAR -->
+  <div class="compare-bar" id="compareBar">
+    <div class="compare-bar-inner">
+      <span><i class="fas fa-balance-scale"></i> <strong id="compareCount">0</strong> properties selected for comparison</span>
+      <div class="compare-bar-actions">
+        <button class="btn btn-gold btn-sm" onclick="compareProperties()">Compare Now</button>
+        <button class="btn btn-outline-dark btn-sm" onclick="clearComparison()">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand">
+          <a href="index.html" class="nav-logo footer-logo">
+            <i class="fas fa-building"></i>
+            Prime<span>Realty</span> <em>NG</em>
+          </a>
+          <p>Nigeria's most trusted real estate platform.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+            <a href="https://wa.me/2348012345678" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="listings.html">All Properties</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="contact-list">
+            <li><i class="fas fa-phone"></i> <a href="tel:+2348012345678">+234 801 234 5678</a></li>
+            <li><i class="fas fa-envelope"></i> <a href="mailto:info@primerealty.ng">info@primerealty.ng</a></li>
+          </ul>
+          <a href="https://wa.me/2348012345678" class="btn btn-whatsapp mt-20">
+            <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 PrimeRealty NG. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleFiltersMobile()"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      setTimeout(function () {
+        document.getElementById('skeletonGrid').style.display = 'none';
+        document.getElementById('listingsGrid').style.display = '';
+        // Read URL params
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('type')) {
+          var boxes = document.querySelectorAll('input[name="ptype"]');
+          boxes.forEach(function(b){ if(b.value === params.get('type')) b.checked = true; });
+        }
+        if (params.get('location')) {
+          document.getElementById('filterLocation').value = params.get('location');
+        }
+        if (params.get('status')) {
+          var radios = document.querySelectorAll('input[name="status"]');
+          radios.forEach(function(r){ if(r.value === params.get('status')) r.checked = true; });
+        }
+        applyFilters();
+      }, 800);
+    });
+  </script>
+</body>
+</html>
